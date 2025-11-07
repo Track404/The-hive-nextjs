@@ -1,10 +1,9 @@
 'use client';
 
 import * as React from 'react';
-import { ArchiveX, Command, File, Inbox, Send, Trash2 } from 'lucide-react';
+import { User, MessageSquare } from 'lucide-react';
 import { MessageSquarePlus } from 'lucide-react';
 import { NavUser } from '@/components/nav-user';
-import { Label } from '@/components/ui/label';
 import {
   Sidebar,
   SidebarContent,
@@ -30,31 +29,13 @@ const data = {
     {
       title: 'The Hive',
       url: '#',
-      icon: Inbox,
+      icon: MessageSquare,
       isActive: true,
     },
     {
-      title: 'Drafts',
+      title: 'Friends',
       url: '#',
-      icon: File,
-      isActive: false,
-    },
-    {
-      title: 'Sent',
-      url: '#',
-      icon: Send,
-      isActive: false,
-    },
-    {
-      title: 'Junk',
-      url: '#',
-      icon: ArchiveX,
-      isActive: false,
-    },
-    {
-      title: 'Trash',
-      url: '#',
-      icon: Trash2,
+      icon: User,
       isActive: false,
     },
   ],
@@ -160,15 +141,15 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       {/* This will make the sidebar appear as icons. */}
       <Sidebar
         collapsible="none"
-        className="w-[calc(var(--sidebar-width-icon)+1px)]! border-r"
+        className="w-[calc(var(--sidebar-width-icon)+1px)]! border-r bg-yellow-400"
       >
         <SidebarHeader>
           <SidebarMenu>
             <SidebarMenuItem>
               <SidebarMenuButton size="lg" asChild className="md:h-8 md:p-0">
                 <a href="#">
-                  <div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center rounded-lg">
-                    <Command className="size-4" />
+                  <div className="bg-secondary text-primary flex aspect-square size-8 font-extrabold  items-center justify-center rounded-lg">
+                    H
                   </div>
                 </a>
               </SidebarMenuButton>
@@ -201,6 +182,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                       className="px-2.5 md:px-2"
                     >
                       <item.icon />
+
                       <span>{item.title}</span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
@@ -219,7 +201,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       <Sidebar collapsible="none" className="hidden flex-1 md:flex">
         <SidebarHeader className="gap-3.5 border-b p-4">
           <div className="flex w-full items-center justify-between">
-            <div className="text-foreground text-base font-medium">
+            <div className="text-foreground text-2xl font-bold  ">
               {activeItem?.title}
             </div>
             <SidebarMenuItem className="list-none">
@@ -228,7 +210,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                   children: 'New Discussion',
                   hidden: false, // always show the tooltip
                 }}
-                className="px-2.5 md:px-2 "
+                className="px-2.5 md:px-2 text-primary hover:text-primary active:text-yellow-500"
               >
                 <div className="w-6 h-6 flex items-center justify-center">
                   <MessageSquarePlus className="w-full h-full" />
