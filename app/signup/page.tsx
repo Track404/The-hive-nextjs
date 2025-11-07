@@ -1,5 +1,3 @@
-import { GalleryVerticalEnd } from 'lucide-react';
-
 import { SignupForm } from '@/components/signup-form';
 import Image from 'next/image';
 export default function SignupPage() {

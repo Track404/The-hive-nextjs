@@ -17,7 +17,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from '@/components/ui/sidebar';
-
+import Image from 'next/image';
 // This is sample data
 const data = {
   user: {
@@ -148,8 +148,13 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
             <SidebarMenuItem>
               <SidebarMenuButton size="lg" asChild className="md:h-8 md:p-0">
                 <a href="#">
-                  <div className="bg-secondary text-primary flex aspect-square size-8 font-extrabold  items-center justify-center rounded-lg">
-                    H
+                  <div className="bg-secondary text-primary flex aspect-square size-8 font-extrabold  items-center justify-center rounded-lg p-1">
+                    <Image
+                      src="/logoBee.png"
+                      alt="Logo Icon"
+                      width={50}
+                      height={50}
+                    />
                   </div>
                 </a>
               </SidebarMenuButton>
