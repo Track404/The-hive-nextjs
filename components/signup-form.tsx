@@ -11,6 +11,9 @@ import {
 import { Input } from '@/components/ui/input';
 import { useState } from 'react';
 import Link from 'next/link';
+import { signUp } from '@/lib/auth-client';
+import { useRouter } from 'next/navigation';
+
 export function SignupForm({
   className,
   ...props
@@ -20,9 +23,41 @@ export function SignupForm({
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState(false);
+  const router = useRouter();
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (password !== confirmPassword) {
+      console.error('Passwords do not match');
+      return;
+    }
+    if (password.length < 8) {
+      console.error('Password must be at least 8 characters long');
+      return;
+    }
+    setLoading(true);
+    try {
+      const result = await signUp.email({ email, password, name });
+
+      if (result.error) {
+        console.error(result.error);
+      } else {
+        router.push('/login');
+      }
+    } catch (error) {
+      console.error('Signup error:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Here you would typically handle form submission,
   return (
-    <form className={cn('flex flex-col gap-6', className)} {...props}>
+    <form
+      className={cn('flex flex-col gap-6', className)}
+      {...props}
+      onSubmit={handleSubmit}
+    >
       <FieldGroup>
         <div className="flex flex-col items-center gap-1 text-center">
           <h1 className="text-2xl font-bold">Create your account</h1>
