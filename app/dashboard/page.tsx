@@ -1,3 +1,4 @@
+'use client';
 import { AppSidebar } from '@/components/app-sidebar';
 import {
   Breadcrumb,
@@ -14,7 +15,10 @@ import {
   SidebarTrigger,
 } from '@/components/ui/sidebar';
 
+import { useSession } from '@/lib/auth-client';
 export default function Page() {
+  const { data: session } = useSession();
+
   return (
     <SidebarProvider
       style={

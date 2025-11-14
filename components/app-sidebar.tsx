@@ -4,6 +4,7 @@ import * as React from 'react';
 import { User, MessageSquare } from 'lucide-react';
 import { MessageSquarePlus } from 'lucide-react';
 import { NavUser } from '@/components/nav-user';
+import Image from 'next/image';
 import {
   Sidebar,
   SidebarContent,
@@ -146,17 +147,15 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <SidebarHeader>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton size="lg" asChild className="md:h-8 md:p-0">
-                <a href="#">
-                  <div className="bg-secondary text-primary flex aspect-square size-8 font-extrabold  items-center justify-center rounded-lg p-1">
-                    <Image
-                      src="/logoBee.png"
-                      alt="Logo Icon"
-                      width={50}
-                      height={50}
-                    />
-                  </div>
-                </a>
+              <SidebarMenuButton size="lg" asChild className="md:h-8 md:p-1">
+                <div className="bg-secondary text-primary flex aspect-square size-8 font-extrabold  items-center justify-center rounded-lg p-1">
+                  <Image
+                    src="/logoBee.png"
+                    alt="Logo Icon"
+                    width={32}
+                    height={32}
+                  />
+                </div>
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
