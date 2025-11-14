@@ -14,10 +14,14 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+//
+// ─── AUTHENTICATION MODELS ───────────────────────────────────────────────
+//
+
 model User {
   id            String    @id
   name          String
-  email         String
+  email         String    @unique
   emailVerified Boolean   @default(false)
   image         String?
   createdAt     DateTime  @default(now())
@@ -25,14 +29,17 @@ model User {
   sessions      Session[]
   accounts      Account[]
 
-  @@unique([email])
+  // Chat relationships
+  messages    Message[]
+  chatMembers ChatParticipant[]
+
   @@map("user")
 }
 
 model Session {
   id        String   @id
   expiresAt DateTime
-  token     String
+  token     String   @unique
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   ipAddress String?
@@ -40,7 +47,6 @@ model Session {
   userId    String
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@unique([token])
   @@map("session")
 }
 
@@ -72,4 +78,41 @@ model Verification {
   updatedAt  DateTime @default(now()) @updatedAt
 
   @@map("verification")
+}
+
+//
+// ─── MESSAGING MODELS ─────────────────────────────────────────────────────
+//
+
+model Chat {
+  id           String            @id @default(cuid())
+  isGroup      Boolean           @default(false)
+  name         String? // optional for group chats
+  image        String? // group avatar
+  participants ChatParticipant[]
+  messages     Message[]
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+}
+
+model ChatParticipant {
+  id       String   @id @default(cuid())
+  user     User     @relation(fields: [userId], references: [id])
+  userId   String
+  chat     Chat     @relation(fields: [chatId], references: [id])
+  chatId   String
+  role     String? // 'admin' | 'member'
+  joinedAt DateTime @default(now())
+
+  @@unique([userId, chatId])
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  content   String
+  sender    User     @relation(fields: [senderId], references: [id])
+  senderId  String
+  chat      Chat     @relation(fields: [chatId], references: [id])
+  chatId    String
+  createdAt DateTime @default(now())
 }

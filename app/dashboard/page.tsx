@@ -14,11 +14,10 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from '@/components/ui/sidebar';
-import { useRouter } from 'next/navigation';
+
 import { useSession } from '@/lib/auth-client';
 export default function Page() {
-  const router = useRouter();
-  const { data: session, isPending } = useSession();
+  const { data: session } = useSession();
 
   return (
     <SidebarProvider
